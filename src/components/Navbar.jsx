@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FileDown, Menu, X } from "lucide-react";
+import { Command, FileDown, Menu, X } from "lucide-react";
 import { profile } from "../data/portfolioData";
 
 const navItems = [
@@ -17,7 +17,12 @@ const themes = [
   { id: "violet", label: "Violet theme", color: "#a78bfa" },
 ];
 
-export default function Navbar({ activeSection, theme, onChangeTheme }) {
+export default function Navbar({
+  activeSection,
+  theme,
+  onChangeTheme,
+  onOpenPalette,
+}) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -50,6 +55,19 @@ export default function Navbar({ activeSection, theme, onChangeTheme }) {
               {item.label}
             </a>
           ))}
+          <button
+            type="button"
+            className="cmd-trigger-btn"
+            onClick={() => {
+              setMenuOpen(false);
+              onOpenPalette();
+            }}
+            title="Open Command Palette (Ctrl+K)"
+            aria-label="Open Command Palette"
+          >
+            <Command size={14} />
+            <span>K</span>
+          </button>
           <div className="theme-switcher" role="group" aria-label="Accent color">
             {themes.map((t) => (
               <button
