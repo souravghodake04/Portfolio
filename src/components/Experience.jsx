@@ -1,4 +1,4 @@
-import { Building2, Calendar } from "lucide-react";
+import { Building2, Calendar, Check } from "lucide-react";
 import { experience } from "../data/portfolioData";
 
 export default function Experience() {
@@ -31,6 +31,16 @@ export default function Experience() {
                 </span>
               </div>
               <p className="exp-desc">{exp.description}</p>
+              {exp.points && (
+                <ul className="project-highlights exp-points">
+                  {exp.points.map((pt) => (
+                    <li key={pt}>
+                      <Check size={14} className="highlight-check" />
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           ))}
         </div>

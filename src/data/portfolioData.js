@@ -90,7 +90,11 @@ export const experience = [
     company: "Infoyashonand Technology Pvt. Ltd., Sangli",
     period: "Sep 2026 – Present",
     description:
-      "Contributing to real-world web application development, building responsive user interfaces, and collaborating on production codebases to deliver clean, maintainable software solutions.",
+      "Contributing to real-world web application development with a focus on responsive UI and clean, maintainable code.",
+    points: [
+      "Building responsive, user-friendly frontend interfaces for client web applications.",
+      "Collaborating with the development team to deliver and test production features.",
+    ],
   },
 ];
 
@@ -103,11 +107,11 @@ export const projects = [
     icon: "smartphone",
     title: "GarageBill — Billing & Invoicing App",
     summary:
-      "Offline-first Android billing application engineered for garages with instant service autocomplete, bill search, and digital payment integration.",
+      "Offline-first Android billing app that lets garages generate UPI-ready A4 invoices and share them on WhatsApp in seconds.",
     highlights: [
-      { lead: "A4 PDF & UPI QR:", text: "Custom invoices (PdfDocument) with embedded ZXing UPI QR codes." },
-      { lead: "One-Tap WhatsApp Share:", text: "HD image rendering via PdfRenderer & FileProvider." },
-      { lead: "Smart & Localized:", text: "Earnings dashboard, Marathi/English toggle, SQLite backup & R8 optimization." },
+      { lead: "Instant UPI Invoices:", text: "Custom A4 PDFs (PdfDocument) with embedded ZXing UPI QR codes for fast payments." },
+      { lead: "One-Tap WhatsApp Share:", text: "HD image rendering via PdfRenderer & FileProvider for seamless customer sharing." },
+      { lead: "Bilingual & Reliable:", text: "Earnings dashboard, Marathi/English toggle, SQLite backup & R8 optimization." },
     ],
     tech: ["Kotlin", "Jetpack Compose", "Material 3", "SQLite", "ZXing"],
     githubUrl: "https://github.com/souravghodake04/GarageBill",
@@ -119,11 +123,11 @@ export const projects = [
     images: ["/img/patsanstha-dashboard.png", "/img/patsanstha-login.png"],
     title: "Patsanstha Deduction Management System",
     summary:
-      "Marathi-language cloud web app built to streamline monthly credit society salary deductions for teachers organized by Kendra (cluster).",
+      "Marathi-language cloud web app that automates monthly credit society salary deductions for teachers across Kendras.",
     highlights: [
-      { lead: "Automated Tally Sheet:", text: "Live totals, Kendra/society/month summaries, and teacher record management." },
-      { lead: "Excel/CSV Workflows:", text: "Smart column-mapped imports and ready-to-print Excel & PDF exports." },
-      { lead: "Cloud & Role Access:", text: "Firebase Firestore sync with local fallback and Admin/User permissions." },
+      { lead: "Zero-Error Tally Sheet:", text: "Live auto-totals, Kendra/society/month summaries, and teacher record management." },
+      { lead: "Fast Data Workflows:", text: "Column-mapped Excel/CSV imports and ready-to-print Excel & PDF reports." },
+      { lead: "Cloud & Role Security:", text: "Firebase Firestore sync with local fallback and Admin/User permissions." },
     ],
     tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "Firebase"],
     liveUrl: "https://shahuwadi-credit-union.vercel.app",

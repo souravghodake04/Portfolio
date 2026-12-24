@@ -1276,6 +1276,11 @@ footer {
   font-size: 15.5px;
 }
 
+.exp-points {
+  margin-top: 14px;
+  margin-bottom: 0;
+}
+
 /* =========================
    Projects Section
 ========================= */
