@@ -11,7 +11,13 @@ const navItems = [
   { id: "contact", label: "Contact" },
 ];
 
-export default function Navbar({ activeSection }) {
+const themes = [
+  { id: "cyan", label: "Cyan theme", color: "#38bdf8" },
+  { id: "emerald", label: "Emerald theme", color: "#34d399" },
+  { id: "violet", label: "Violet theme", color: "#a78bfa" },
+];
+
+export default function Navbar({ activeSection, theme, onChangeTheme }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -44,6 +50,19 @@ export default function Navbar({ activeSection }) {
               {item.label}
             </a>
           ))}
+          <div className="theme-switcher" role="group" aria-label="Accent color">
+            {themes.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                className={`theme-dot ${theme === t.id ? "active" : ""}`}
+                style={{ backgroundColor: t.color }}
+                onClick={() => onChangeTheme(t.id)}
+                title={t.label}
+                aria-label={t.label}
+              />
+            ))}
+          </div>
           <a
             href={profile.resumePath}
             download="Sourav_Ghodake_Resume.pdf"

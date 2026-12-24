@@ -14,6 +14,11 @@ export default function App() {
   const [activeSection, setActiveSection] = useState("home");
   const [scrollProgress, setScrollProgress] = useState(0);
   const [showBackTop, setShowBackTop] = useState(false);
+  const [theme, setTheme] = useState("cyan");
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+  }, [theme]);
 
   useEffect(() => {
     const sections = document.querySelectorAll("section[id]");
@@ -77,7 +82,11 @@ export default function App() {
       <div className="ambient-orb orb-1" aria-hidden="true" />
       <div className="ambient-orb orb-2" aria-hidden="true" />
 
-      <Navbar activeSection={activeSection} />
+      <Navbar
+        activeSection={activeSection}
+        theme={theme}
+        onChangeTheme={setTheme}
+      />
       <main>
         <Hero />
         <About />
@@ -100,14 +109,19 @@ export default function App() {
         </button>
       )}
       <footer>
-        <div className="container">
-          <p className="footer-main">
-            Designed &amp; Engineered by <strong>Sourav Ghodake</strong> &bull;
-            Java &amp; Full-Stack Developer
-          </p>
-          <p className="footer-sub">
-            &copy; {new Date().getFullYear()} All Rights Reserved.
-          </p>
+        <div className="container footer-inner">
+          <div>
+            <p className="footer-main">
+              Designed &amp; Engineered by <strong>Sourav Ghodake</strong>{" "}
+              &bull; Java &amp; Full-Stack Developer
+            </p>
+            <p className="footer-sub">
+              &copy; {new Date().getFullYear()} All Rights Reserved.
+            </p>
+          </div>
+          <div className="footer-badge">
+            <span>Built with React + Vite</span>
+          </div>
         </div>
       </footer>
     </>

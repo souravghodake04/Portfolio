@@ -140,6 +140,7 @@ export default function Hero() {
 
           <div className="hero-right">
             <div className="profile-wrapper">
+              <div className="profile-orbit" aria-hidden="true" />
               <div className="profile-image-box">
                 <img
                   src={profile.photoPath}
