@@ -56,7 +56,7 @@ pre {
 
 .container {
   width: 100%;
-  max-width: 1180px;
+  max-width: 1240px;
   margin: 0 auto;
   padding: 0 24px;
 }
@@ -1732,8 +1732,8 @@ footer {
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 28px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
 }
 
 .project-card {
@@ -1950,7 +1950,7 @@ footer {
 }
 
 .project-content {
-  padding: 28px;
+  padding: 22px;
   display: flex;
   flex-direction: column;
   flex-grow: 1;
@@ -2470,9 +2470,12 @@ footer {
 
   .hero-grid,
   .about-grid,
-  .education-grid,
-  .projects-grid {
+  .education-grid {
     grid-template-columns: 1fr;
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .skills-grid {
@@ -2530,7 +2533,8 @@ footer {
 
   .skills-grid,
   .highlights-grid,
-  .contact-form-row {
+  .contact-form-row,
+  .projects-grid {
     grid-template-columns: 1fr;
   }
 
