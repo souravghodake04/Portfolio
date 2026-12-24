@@ -44,7 +44,17 @@ export default function App() {
       const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
       setScrollProgress(progress);
 
-      const scrollPos = scrollTop + 130;
+      if (scrollTop < 120) {
+        setActiveSection("home");
+        return;
+      }
+
+      if (window.innerHeight + scrollTop >= document.documentElement.scrollHeight - 60) {
+        setActiveSection("contact");
+        return;
+      }
+
+      const scrollPos = scrollTop + 160;
       sections.forEach((sec) => {
         const top = sec.offsetTop;
         const height = sec.offsetHeight;

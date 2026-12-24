@@ -237,19 +237,31 @@ footer {
   left: 0;
   right: 0;
   z-index: 1000;
+  margin: 0 auto;
+  width: 100%;
   background: rgba(2, 6, 23, 0.72);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   padding: 14px 0;
   border-bottom: 1px solid rgba(148, 163, 184, 0.12);
-  transition: all 0.3s ease;
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .custom-nav.scrolled {
-  padding: 10px 0;
-  background: rgba(2, 6, 23, 0.9);
-  border-bottom-color: rgba(56, 189, 248, 0.22);
-  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+  top: 12px;
+  width: min(1160px, calc(100% - 28px));
+  padding: 9px 18px;
+  border-radius: 50px;
+  background: rgba(7, 13, 28, 0.88);
+  border: 1px solid rgba(56, 189, 248, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 16px 40px rgba(0, 0, 0, 0.55),
+    0 0 28px rgba(56, 189, 248, 0.12);
+}
+
+.custom-nav.scrolled .container {
+  padding: 0 6px;
 }
 
 .nav-inner {
@@ -338,7 +350,7 @@ footer {
   color: #020617;
   font-weight: 700;
   background: linear-gradient(135deg, var(--accent), var(--accent-strong));
-  box-shadow: 0 4px 14px rgba(56, 189, 248, 0.3);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
 }
 
 .nav-actions {
