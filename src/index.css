@@ -900,7 +900,7 @@ footer {
    Interactive Dev Terminal
 ========================= */
 .terminal-section {
-  padding: 10px 0 30px;
+  padding: 0 0 60px;
 }
 
 .dev-terminal-card {
@@ -1107,13 +1107,30 @@ footer {
   border-radius: 10px;
   font-size: 13.5px;
   font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   transition: all 0.25s ease;
+}
+
+.skill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.75;
+  flex-shrink: 0;
 }
 
 .skill-pills span:hover {
   border-color: var(--accent);
   color: var(--text-main);
   background: rgba(56, 189, 248, 0.12);
+}
+
+.skill-pills span:hover .skill-dot {
+  background: var(--emerald);
+  opacity: 1;
 }
 
 /* =========================
@@ -1133,16 +1150,18 @@ footer {
 }
 
 .exp-badge {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 700;
   color: var(--emerald);
   background: rgba(52, 211, 153, 0.12);
   border: 1px solid rgba(52, 211, 153, 0.3);
-  padding: 4px 12px;
+  padding: 5px 12px;
   border-radius: 50px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .exp-top {
@@ -1654,10 +1673,33 @@ footer {
   flex-grow: 1;
 }
 
-.project-content h3 {
-  font-size: 21px;
-  font-weight: 700;
+.project-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
   margin-bottom: 10px;
+}
+
+.project-num {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.project-content h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 0;
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #022c22;
+  box-shadow: 0 0 0 2px rgba(2, 44, 34, 0.25);
 }
 
 .project-summary {
@@ -1731,9 +1773,12 @@ footer {
 }
 
 .timeline-wrapper {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 20px;
+  padding-left: 20px;
+  border-left: 2px dashed rgba(56, 189, 248, 0.28);
 }
 
 .timeline-box {

@@ -294,7 +294,12 @@ export default function Projects() {
                   )}
 
                   <div className="project-content">
-                    <h3>{project.title}</h3>
+                    <div className="project-title-row">
+                      <span className="project-num">
+                        {String(idx + 1).padStart(2, "0")}.
+                      </span>
+                      <h3>{project.title}</h3>
+                    </div>
                     <p className="project-summary">{project.summary}</p>
                     <ul className="project-highlights">
                       {project.highlights.map((point) => (
@@ -324,8 +329,9 @@ export default function Projects() {
                             rel="noopener noreferrer"
                             className="btn custom-btn btn-sm-custom"
                           >
-                            <ExternalLink size={15} />
+                            <span className="live-dot" aria-hidden="true" />
                             <span>Live Demo</span>
+                            <ExternalLink size={14} />
                           </a>
                         )}
                         {project.githubUrl && (

@@ -41,7 +41,10 @@ export default function Skills() {
                 </div>
                 <div className="skill-pills">
                   {group.items.map((item) => (
-                    <span key={item}>{item}</span>
+                    <span key={item}>
+                      <i className="skill-dot" aria-hidden="true" />
+                      {item}
+                    </span>
                   ))}
                 </div>
               </div>

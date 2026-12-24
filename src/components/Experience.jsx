@@ -13,7 +13,10 @@ export default function Experience() {
         <div className="experience-wrapper">
           {experience.map((exp) => (
             <div key={exp.role} className="experience-card reveal">
-              <div className="exp-badge">{exp.badge}</div>
+              <div className="exp-badge">
+                <span className="status-dot" />
+                <span>{exp.badge}</span>
+              </div>
               <div className="exp-top">
                 <div>
                   <h3>{exp.role}</h3>
