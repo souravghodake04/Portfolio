@@ -44,26 +44,31 @@ export default function App() {
       const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
       setScrollProgress(progress);
 
-      if (scrollTop < 120) {
+      if (scrollTop < 100) {
         setActiveSection("home");
         return;
       }
 
-      if (window.innerHeight + scrollTop >= document.documentElement.scrollHeight - 60) {
+      if (
+        window.innerHeight + scrollTop >=
+        document.documentElement.scrollHeight - 40
+      ) {
         setActiveSection("contact");
         return;
       }
 
-      const scrollPos = scrollTop + 160;
+      let currentId = "home";
       sections.forEach((sec) => {
-        const top = sec.offsetTop;
-        const height = sec.offsetHeight;
-        const id = sec.getAttribute("id");
-        if (scrollPos >= top && scrollPos < top + height && id) {
-          setActiveSection(id);
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= 200) {
+          const id = sec.getAttribute("id");
+          if (id) currentId = id;
         }
       });
+      setActiveSection(currentId);
     };
+
+    handleScroll();
 
     const handleMouseMove = (e) => {
       document.documentElement.style.setProperty("--mouse-x", `${e.clientX}px`);
