@@ -112,8 +112,6 @@ export default function App() {
 
       <Navbar
         activeSection={activeSection}
-        theme={theme}
-        onChangeTheme={setTheme}
         onOpenPalette={() => setPaletteOpen(true)}
       />
       <CommandPalette
