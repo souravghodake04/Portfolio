@@ -237,26 +237,51 @@ footer {
   left: 0;
   right: 0;
   z-index: 1000;
-  background: rgba(2, 6, 23, 0.85);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(2, 6, 23, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   padding: 14px 0;
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  transition: all 0.3s ease;
+}
+
+.custom-nav.scrolled {
+  padding: 10px 0;
+  background: rgba(2, 6, 23, 0.9);
+  border-bottom-color: rgba(56, 189, 248, 0.22);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
 }
 
 .nav-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
 }
 
 .logo-text {
+  display: inline-flex;
+  align-items: center;
   font-family: var(--font-mono);
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 700;
   color: var(--text-main);
   text-decoration: none;
   letter-spacing: -0.5px;
+  transition: transform 0.25s ease;
+}
+
+.logo-text:hover {
+  transform: translateY(-1px);
+}
+
+.logo-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--emerald);
+  box-shadow: 0 0 10px var(--emerald);
+  margin-right: 10px;
 }
 
 .code-bracket {
@@ -280,59 +305,68 @@ footer {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 16px;
+}
+
+.nav-menu-pill {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  padding: 4px 6px;
+  border-radius: 50px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .nav-link {
   color: var(--text-soft);
   text-decoration: none;
   font-weight: 500;
-  font-size: 14.5px;
-  position: relative;
-  padding: 4px 0;
-  transition: color 0.25s ease;
+  font-size: 13.5px;
+  padding: 6px 13px;
+  border-radius: 50px;
+  transition: all 0.25s ease;
 }
 
-.nav-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -2px;
-  width: 0;
-  height: 2px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
-  transition: width 0.25s ease;
-}
-
-.nav-link:hover,
-.nav-link.active {
+.nav-link:hover {
   color: var(--text-main);
+  background: rgba(255, 255, 255, 0.05);
 }
 
-.nav-link:hover::after,
-.nav-link.active::after {
-  width: 100%;
+.nav-link.active {
+  color: #020617;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  box-shadow: 0 4px 14px rgba(56, 189, 248, 0.3);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .nav-resume-btn {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  background: rgba(56, 189, 248, 0.16);
-  color: #e0f2fe;
-  border: 1px solid rgba(56, 189, 248, 0.48);
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(129, 140, 248, 0.2));
+  color: #f8fafc;
+  border: 1px solid rgba(56, 189, 248, 0.5);
   border-radius: 50px;
-  padding: 8px 18px;
-  font-size: 14px;
+  padding: 7px 16px;
+  font-size: 13.5px;
   font-weight: 600;
   text-decoration: none;
   transition: all 0.3s ease;
 }
 
 .nav-resume-btn:hover {
-  background: var(--accent);
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
   color: #020617;
+  box-shadow: 0 6px 20px rgba(56, 189, 248, 0.35);
+  transform: translateY(-1px);
 }
 
 .theme-switcher {
@@ -2383,6 +2417,45 @@ footer {
    Responsive
 ========================= */
 @media (max-width: 992px) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px 24px;
+    background: rgba(2, 6, 23, 0.97);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-menu-pill {
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    border-radius: 16px;
+    padding: 10px;
+  }
+
+  .nav-link {
+    width: 100%;
+  }
+
+  .nav-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
   .hero-grid,
   .about-grid,
   .education-grid,
